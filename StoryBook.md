@@ -6,8 +6,8 @@ In the project directory, you can run:
 ## `npm run build-storybook`
 
 ```bash
-  # Creat React App
-  #  npx create-react-app tmx --template typescript
+# Creat React App
+#  npx create-react-app tmx --template typescript
 # change directory to tmx
 cd tmx
 # open in VS Code
