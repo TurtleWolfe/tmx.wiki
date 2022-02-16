@@ -1,3 +1,7 @@
+```
+Invalid options object. Dev Server has been initialized using an options object that does not match the API schema.
+ - options.allowedHosts[0] should be a non-empty string.
+```
 
 ### add StoryBook to Available Scripts
 
