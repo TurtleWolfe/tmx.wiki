@@ -3,6 +3,8 @@ Invalid options object. Dev Server has been initialized using an options object 
  - options.allowedHosts[0] should be a non-empty string.
 ```
 
+[invalid-options-object-dev-server-has-been-initialized-using-an-options-object](https://stackoverflow.com/questions/70374005/invalid-options-object-dev-server-has-been-initialized-using-an-options-object)
+
 ### add StoryBook to Available Scripts
 
 In the project directory, you can run:
