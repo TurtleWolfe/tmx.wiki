@@ -1,4 +1,4 @@
-I added **`gh-pages`** as a dev dependency with 2 scripts,
+**`gh-pages`** as a dev dependency with 2 scripts,
 so if React has trouble seeing the back end,
 try changing **`homepage`** back to a dot in the **`package.json`**
 
