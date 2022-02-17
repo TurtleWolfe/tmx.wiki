@@ -1,5 +1,6 @@
   * [Home](./Home)
   * [gh pages](./gh-pages)
-  * [Splash Screen](./SplashScreen)
   * [Google Maps API](./Google-Maps-API)
+  * [muiCard](./muiCard)
+  * [Splash Screen](./SplashScreen)
   * [StoryBook](./StoryBook)
