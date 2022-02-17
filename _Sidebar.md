@@ -3,7 +3,7 @@
   * [gh pages](./gh-pages)
   * [Google Maps API](./Google-Maps-API)
   * [muiCard](./muiCard)
-  * [muImageCard](./muiImageCard)
+  * [muImageCard](./muImageCard)
   * [Splash Screen](./SplashScreen)
   * [StoryBook](./StoryBook)
   * [AdobeXD](./AdobeXD)
