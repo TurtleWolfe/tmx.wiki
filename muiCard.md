@@ -1,11 +1,13 @@
 [`https://mui.com/components/`**cards**/](https://mui.com/components/cards/ "Cards contain content and actions about a single subject.")
 
-the muiCard takes in four arguments, which are hardcoded for now to replace the home page
-but there are placeholders commented out for each when you are looping through it.
+the **`muiCard`** takes in four **`props`**  
+it may make sense to fork a **`mapCard`** from the **`muiCard`**?
 
 ### **`Home.js`**
 
 ```javaScript
+import MuiCard from "../components/muiCard";
+
       <MuiCard
         mapImage={svg_art}
         mapTitle="tMX"
@@ -17,8 +19,9 @@ but there are placeholders commented out for each when you are looping through i
 ### **`MuiCard.js`**
 
 ```javaScript
+
 // import * as React from 'react';
-import svg_art from "../assets/coding_art.svg";
+// import svg_art from "../assets/coding_art.svg";
 
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -26,7 +29,7 @@ import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
 import { Button, CardActionArea, CardActions } from '@mui/material';
 
-export default function MultiActionAreaCard(mapImage, mapTitle, mapDescription, mapLink) {
+export default function MultiActionAreaCard({ mapImage, mapTitle, mapDescription, mapLink }) {
   return (
     <Card sx={{
       bgcolor: "primary.main",
@@ -41,13 +44,13 @@ export default function MultiActionAreaCard(mapImage, mapTitle, mapDescription, 
           // image="/static/images/cards/contemplative-reptile.jpg"
           // alt="green iguana"
           alt="funky illustration"
-          // src={mapImage}
-          src={svg_art}
+          src={mapImage}
+        // src={svg_art}
         />
         <CardContent>
           <Typography gutterBottom variant="h5" component="div">
-            tMX
-            {/* {mapTitle} */}
+            {/* tMX */}
+            {mapTitle}
           </Typography>
           <Typography variant="body2" color="text.secondary">
             {mapDescription}
@@ -66,8 +69,8 @@ export default function MultiActionAreaCard(mapImage, mapTitle, mapDescription, 
           size="small"
           color="secondary"
         >
-          Share
-          {/* {mapLink} */}
+          {/* Share */}
+          {mapLink}
         </Button>
       </CardActions>
     </Card>
@@ -75,3 +78,5 @@ export default function MultiActionAreaCard(mapImage, mapTitle, mapDescription, 
 }
 
 ```
+
+![Screenshot 2022-02-17 at 00-04-29 🏍️ tMX](https://user-images.githubusercontent.com/7327259/154412521-25b26229-a470-42b2-89f1-21d5937082f4.png)
