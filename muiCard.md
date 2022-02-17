@@ -78,5 +78,4 @@ export default function MultiActionAreaCard({ mapImage, mapTitle, mapDescription
 }
 
 ```
-
-![Screenshot 2022-02-17 at 00-04-29 🏍️ tMX](https://user-images.githubusercontent.com/7327259/154412521-25b26229-a470-42b2-89f1-21d5937082f4.png)
+![Screenshot 2022-02-17 at 03-12-22 🏍️ tMX](https://user-images.githubusercontent.com/7327259/154548274-86e3df19-87d7-4c21-bd31-0c9f99982480.png)
