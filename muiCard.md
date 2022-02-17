@@ -3,6 +3,19 @@
 the muiCard takes in four arguments, which are hardcoded for now to replace the home page
 but there are placeholders commented out for each when you are looping through it.
 
+### **`Home.js`**
+
+```javaScript
+      <MuiCard
+        mapImage={svg_art}
+        mapTitle="tMX"
+        mapDescription="Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quos blanditiis tenetur unde suscipit, quam beatae rerum inventore consectetur, neque doloribus, cupiditate numquam dignissimos laborum fugiat deleniti? Eum quasi quidem quibusdam."
+        mapLink="https://www.google.com"
+      />
+```
+
+### **`MuiCard.js`**
+
 ```javaScript
 // import * as React from 'react';
 import svg_art from "../assets/coding_art.svg";
