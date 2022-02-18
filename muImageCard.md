@@ -20,63 +20,157 @@ import MuImageCard from "../components/muImageCard";
 ### **`MuiCard.js`**
 
 ```javaScript
+import { useState } from "react";
+import {
+  ImageList,
+  ImageListItem,
+  ImageListItemBar,
+  // ImageListItemText,
+  // ImageListItemImage,
+  // ImageListItemSecondaryAction,
+  IconButton,
+} from '@mui/material';
+import {
+  Favorite,
+  HeartBroken,
+  StarBorder,
+  StarRate
+} from '@mui/icons-material';
 
-// import * as React from 'react';
-// import svg_art from "../assets/coding_art.svg";
+function srcset(image, width, height, rows = 1, cols = 1) {
+  return {
+    src: `${image}?w=${width * cols}&h=${height * rows}&fit=crop&auto=format`,
+    srcSet: `${image}?w=${width * cols}&h=${height * rows
+      }&fit=crop&auto=format&dpr=2 2x`,
+  };
+}
 
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import CardMedia from '@mui/material/CardMedia';
-import Typography from '@mui/material/Typography';
-import { Button, CardActionArea, CardActions } from '@mui/material';
-
-export default function MultiActionAreaCard({ mapImage, mapTitle, mapDescription, mapLink }) {
+export default function CustomImageList() {
+  const [starred, setStarred] = useState(false);
   return (
-    <Card sx={{
-      bgcolor: "primary.main",
-      maxWidth: 345
-    }}
-      variant="outlined"
+    <ImageList
+      sx={{
+        width: "70%",
+        height: 450,
+        // Promote the list into its own layer in Chrome. This costs memory, but helps keeping high FPS.
+        transform: 'translateZ(0)',
+      }}
+      rowHeight={200}
+      gap={1}
+      // variant="quilted"
+      // variant="standard"
+      varinant="masonry"
     >
-      <CardActionArea>
-        <CardMedia
-          component="img"
-          height="140"
-          // image="/static/images/cards/contemplative-reptile.jpg"
-          // alt="green iguana"
-          alt="funky illustration"
-          src={mapImage}
-        // src={svg_art}
-        />
-        <CardContent>
-          <Typography gutterBottom variant="h5" component="div">
-            {/* tMX */}
-            {mapTitle}
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            {mapDescription}
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quos
-            blanditiis tenetur unde suscipit, quam beatae rerum inventore
-            consectetur, neque doloribus, cupiditate numquam dignissimos laborum
-            fugiat deleniti? Eum quasi quidem quibusdam.
-          </Typography>
-        </CardContent>
-      </CardActionArea>
-      <CardActions
-      // bgcolor="secondary.main"
-      // color="secondary"
-      >
-        <Button
-          size="small"
-          color="secondary"
-        >
-          {/* Share */}
-          {mapLink}
-        </Button>
-      </CardActions>
-    </Card>
+      {itemData.map((item) => {
+        const cols = item.featured ? 2 : 1;
+        const rows = item.featured ? 2 : 1;
+
+        return (
+          <ImageListItem
+            key={item.img}
+            cols={cols}
+            rows={rows}
+          >
+            <img
+              {...srcset(item.img, 250, 200, rows, cols)}
+              alt={item.title}
+              loading="lazy"
+            />
+            <ImageListItemBar
+              sx={{
+                background:
+                  'linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, ' +
+                  'rgba(0,0,0,0.3) 70%, rgba(0,0,0,0) 100%)',
+              }}
+              title={item.title}
+              position="top"
+              actionIcon={
+                <IconButton
+                  // sx={{ color: 'primary.main' }}
+                  color={starred ? "primary" : "error"}
+                  aria-label={`star ${item.title}`}
+                  onClick={() => {
+                    setStarred(!starred);
+                  }}
+                >
+                  {starred ? <StarBorder /> : <StarRate />}
+                  {starred ? <HeartBroken /> : <Favorite />}
+                </IconButton>
+              }
+              actionPosition="left"
+            />
+          </ImageListItem>
+        );
+      })}
+    </ImageList>
   );
 }
 
+const itemData = [
+  {
+    img: 'https://images.unsplash.com/photo-1551963831-b3b1ca40c98e',
+    title: 'Breakfast',
+    author: '@bkristastucchio',
+    featured: true,
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d',
+    title: 'Burger',
+    author: '@rollelflex_graphy726',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1522770179533-24471fcdba45',
+    title: 'Camera',
+    author: '@helloimnik',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1444418776041-9c7e33cc5a9c',
+    title: 'Coffee',
+    author: '@nolanissac',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1533827432537-70133748f5c8',
+    title: 'Hats',
+    author: '@hjrc33',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62',
+    title: 'Honey',
+    author: '@arwinneil',
+    featured: true,
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1516802273409-68526ee1bdd6',
+    title: 'Basketball',
+    author: '@tjdragotta',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1518756131217-31eb79b20e8f',
+    title: 'Fern',
+    author: '@katie_wasserman',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1597645587822-e99fa5d45d25',
+    title: 'Mushrooms',
+    author: '@silverdalex',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1567306301408-9b74779a11af',
+    title: 'Tomato basil',
+    author: '@shelleypauls',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1471357674240-e1a485acb3e1',
+    title: 'Sea star',
+    author: '@peterlaster',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1589118949245-7d38baf380d6',
+    title: 'Bike',
+    author: '@southside_customs',
+  },
+];
+
+
 ```
-![Screenshot 2022-02-17 at 12-42-48 Image list React component - MUI](https://user-images.githubusercontent.com/7327259/154543656-c9210369-9bea-4078-874a-242b7e0c2c26.png)
+![Screenshot 2022-02-17 at 20-18-37 🏍️ tMX](https://user-images.githubusercontent.com/7327259/154600456-b8eb9168-6b71-473e-8df4-a6f88a56422b.png)
