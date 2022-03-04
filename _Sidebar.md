@@ -4,7 +4,7 @@
   * [Google Maps API](./Google-Maps-API)
   * [mxGuide API](./mxGuide-API)
   * [muiCard](./muiCard)
-  * [muImageList](./muImageList)
+  * [FaveList](./FaveList)
   * [Splash Screen](./SplashScreen)
   * [StoryBook](./StoryBook)
   * [AdobeXD](./AdobeXD)
