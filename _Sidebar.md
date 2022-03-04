@@ -2,6 +2,7 @@
   * [CookBook](./CookBook)
   * [gh pages](./gh-pages)
   * [Google Maps API](./Google-Maps-API)
+  * [mxGuide API](./mxGuide-API)
   * [muiCard](./muiCard)
   * [muImageCard](./muImageCard)
   * [Splash Screen](./SplashScreen)
